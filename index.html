@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#12342c">
+<title>Magazzino</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<header>
+  <h1>Magazzino</h1>
+  <button id="sync" type="button" aria-live="polite"></button>
+</header>
+
+<main>
+  <section id="v-scansiona">
+    <div id="camera">
+      <video id="video" playsinline muted></video>
+      <div id="mirino" aria-hidden="true"></div>
+      <button id="torcia" type="button" hidden aria-pressed="false">Torcia</button>
+      <div id="spenta">
+        <p id="spenta-testo">Inquadra il codice a barre o il DataMatrix della confezione.</p>
+        <button id="accendi" class="pieno" type="button">Apri la fotocamera</button>
+      </div>
+    </div>
+    <fieldset id="modo"><legend>Quando leggo un DataMatrix</legend><div class="scelta">
+      <label><input type="radio" name="modo" value="Carico"><span>Carica 1</span></label><label><input type="radio" name="modo" value="Scarico"><span>Scarica 1</span></label><label><input type="radio" name="modo" value="chiedi"><span>Chiedi</span></label></div>
+    </fieldset>
+    <form id="f-manuale">
+      <label for="manuale">Oppure scrivi il codice</label>
+      <div class="riga"><input id="manuale" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Es. 012345676"><button type="submit">Cerca</button></div>
+    </form>
+  </section>
+
+  <section id="v-prodotti" hidden>
+    <label for="cerca" class="sr">Cerca un prodotto</label>
+    <input id="cerca" type="search" placeholder="Cerca nome, codice, lotto o posizione" autocomplete="off">
+    <div id="filtri" role="group" aria-label="Mostra"></div>
+    <div id="lista"></div>
+  </section>
+
+  <section id="v-movimenti" hidden><div id="movimenti"></div></section>
+
+  <section id="v-impostazioni" hidden>
+    <form id="f-imposta">
+      <h2>Collegamento al foglio Google</h2>
+      <label for="i-url">Indirizzo dell'app web</label>
+      <input id="i-url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+      <label for="i-chiave">Chiave</label>
+      <input id="i-chiave" type="password" autocomplete="off">
+      <h2>Questo dispositivo</h2>
+      <label for="i-operatore">Chi registra i movimenti</label>
+      <input id="i-operatore" autocomplete="name" maxlength="80">
+      <label for="i-giorni">Avvisa quando mancano meno di (giorni)</label>
+      <input id="i-giorni" type="number" min="1" max="999" inputmode="numeric">
+      <button class="pieno" type="submit">Salva e collega</button>
+      <p id="i-esito" role="status"></p>
+    </form>
+    <button id="condividi" type="button" hidden>Copia il link per un altro telefono</button>
+    <p id="condividi-nota" class="nota" hidden>Il link contiene la chiave: mandalo solo a chi deve usare il magazzino.</p>
+  </section>
+</main>
+
+<nav aria-label="Sezioni">
+  <button type="button" data-vista="scansiona">Scansiona</button>
+  <button type="button" data-vista="prodotti">Prodotti</button>
+  <button type="button" data-vista="movimenti">Movimenti</button>
+  <button type="button" data-vista="impostazioni">Impostazioni</button>
+</nav>
+
+<dialog id="scheda"></dialog>
+<div id="avviso" role="status"><span></span><button type="button" hidden>Annulla</button></div>
+
+<script src="vendor/lettore.js"></script>
+<script src="vendor/ocr/tesseract.min.js" defer></script>
+<script src="logica.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
